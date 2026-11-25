@@ -103,7 +103,7 @@ public abstract class JPQLRepoImpl<K , T extends BaseEntity<K>, DTO extends  Bas
                 return;
             }
             var value = ReflectionBuilder.getPropertyValue(property , item);
-            if(value != null && value != ""){
+            if(value != null && value.toString().isEmpty()){
                 if(parameters.isEmpty()){
                     queryBuilder.append(" Set ");
                 }else{
@@ -203,6 +203,9 @@ public abstract class JPQLRepoImpl<K , T extends BaseEntity<K>, DTO extends  Bas
 
     @Override
     public void delete(K id) throws NotFoundException{
+        var item = getById(id);
+        if(item == null)
+            throw new NotFoundException("The item not found");
         var primary = ReflectionBuilder.getPrimaryProperty(entityClass);
         String query = "DELETE FROM " + entityClass.getSimpleName() + " " + aliasName
                 + " where "

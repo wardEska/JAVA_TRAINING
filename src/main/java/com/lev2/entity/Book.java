@@ -15,7 +15,7 @@ public class Book extends IdentityBaseEntity implements BaseEntityDto {
     @Column(name = "author")
     private String author;
     @Column(name = "price")
-    private double price;
+    private Double price;
     public String getTitle() {
         return title;
     }
@@ -32,7 +32,7 @@ public class Book extends IdentityBaseEntity implements BaseEntityDto {
         this.author = author;
     }
 
-    public double getPrice() {
+    public Double getPrice() {
         return price;
     }
 

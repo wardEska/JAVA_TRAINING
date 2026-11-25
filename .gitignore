@@ -1,5 +1,15 @@
 HELP.md
 target/
+
+### Local, per-machine config and secrets ###
+application-local.properties
+*.env
+.env
+
+### Log files ###
+*.log
+*.log.*.gz
+
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

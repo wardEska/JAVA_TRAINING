@@ -14,6 +14,7 @@ public class BookRepoImpl extends JPQLRepoImpl<Integer, Book, Book> implements B
         super(entityManager, Book.class);
     }
 
+
     @Override
     protected Book mapEntityToDto(Book item) {
         return item;
