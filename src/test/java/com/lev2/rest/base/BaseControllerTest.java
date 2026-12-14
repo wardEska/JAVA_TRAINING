@@ -1,6 +1,7 @@
 package com.lev2.rest.base;
 
 import com.lev2.common.dto.PagedResult;
+import com.lev2.controller.rest.base.BaseRestController;
 import com.lev2.entity.Book;
 import com.lev2.service.base.BaseService;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,12 +25,12 @@ class BaseControllerTest {
     @Mock
     private PagedResult<Book> pagedResult;
 
-    private BaseController<Integer, Book, Book> controller;
+    private BaseRestController<Integer, Book, Book> controller;
 
 
     @BeforeEach
     void setup(){
-        controller = new BaseController<>(service);
+        controller = new BaseRestController<>(service);
     }
 
     @Test

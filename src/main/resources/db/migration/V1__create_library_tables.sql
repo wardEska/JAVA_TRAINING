@@ -32,3 +32,18 @@ CREATE TABLE loans
     CONSTRAINT fk_loans_book FOREIGN KEY (book_id) REFERENCES books (id),
     CONSTRAINT fk_loans_member FOREIGN KEY (member_id) REFERENCES members (id)
 ) ENGINE = InnoDB;
+
+
+CREATE TABLE `users` (
+                         `username` varchar(100) NOT NULL,
+                         `pw` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+                         `active` tinyint NOT NULL DEFAULT '1',
+                         PRIMARY KEY (`username`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `authorities` (
+                               `username` varchar(100) NOT NULL,
+                               `role` varchar(100) NOT NULL,
+                               PRIMARY KEY (`username`,`authority`),
+                               CONSTRAINT `fk_authorities_users` FOREIGN KEY (`username`) REFERENCES `users` (`username`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;

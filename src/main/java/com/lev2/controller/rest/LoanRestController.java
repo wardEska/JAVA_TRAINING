@@ -1,16 +1,16 @@
-package com.lev2.rest;
+package com.lev2.controller.rest;
 
 import com.lev2.entity.Loan;
 import com.lev2.entity.dto.LoanDto;
-import com.lev2.rest.base.BaseController;
+import com.lev2.controller.rest.base.BaseRestController;
 import com.lev2.service.services.LoanService;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("loans")
-public class LoanController extends BaseController<Integer , Loan, LoanDto> {
-    public LoanController(LoanService service) {
+@RequestMapping("api/v1/loans")
+public class LoanRestController extends BaseRestController<Integer , Loan, LoanDto> {
+    public LoanRestController(LoanService service) {
         super(service);
     }
 }
