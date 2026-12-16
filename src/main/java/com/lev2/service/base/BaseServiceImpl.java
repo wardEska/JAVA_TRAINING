@@ -1,72 +1,68 @@
 package com.lev2.service.base;
 
-import com.lev2.dao.base.BaseRepo;
+import com.lev2.bo.base.BaseBo;
 import com.lev2.common.dto.PagedResult;
 import com.lev2.entity.base.BaseEntity;
 import com.lev2.common.exception.NotFoundException;
 import com.lev2.entity.dto.base.BaseEntityDto;
-import jakarta.transaction.Transactional;
 
 import java.util.List;
 import java.util.Map;
 
 public class BaseServiceImpl<
         K ,
-        T extends BaseEntity<K>,
-        DTO extends BaseEntityDto>
-        implements BaseService<K,T, DTO> {
+        DTO extends BaseEntityDto<K>,
+        BO extends BaseBo<K , DTO>
+        >
+        implements BaseService<K, DTO> {
 
-    protected final BaseRepo<K,T,DTO> repo;
+    protected final BO bo;
 
-    public BaseServiceImpl(BaseRepo<K,T,DTO> repo) {
-        this.repo = repo;
+    public BaseServiceImpl(BO bo) {
+        this.bo = bo;
     }
     @Override
-    @Transactional
     public DTO insert(DTO item){
-        return this.repo.insert(item);
+        return this.bo.insert(item);
     }
     @Override
-    @Transactional
     public void update(DTO item) throws NotFoundException {
-        this.repo.update(item);
+        this.bo.update(item);
     }
 
-    @Transactional
     @Override
     public void partialUpdate(K id ,DTO item) throws NotFoundException {
-        this.repo.partialUpdate(id , item);
+        this.bo.partialUpdate(id , item);
     }
 
     @Override
     public DTO getById(K id){
-        return  this.repo.getById(id);
+        return  this.bo.getById(id);
     }
 
     @Override
     public List<DTO> findAll() {
-        return this.repo.findAll();
+        return this.bo.findAll();
     }
 
     @Override
     public PagedResult<DTO> search(Map<String, Object> filters) {
-        return this.repo.search(filters);
+        return this.bo.search(filters);
     }
 
     @Override
     public long getCount(Map<String, Object> filters) {
-        return this.repo.getCount(filters);
+        return this.bo.getCount(filters);
     }
 
     @Override
     public boolean checkExists(K id){
-        return this.repo.checkExists(id);
+        return this.bo.checkExists(id);
     }
 
-    @Transactional
     @Override
     public void delete(K id) throws NotFoundException {
-        this.repo.delete(id);
+        this.bo.delete(id);
     }
 
 }

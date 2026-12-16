@@ -1,13 +1,16 @@
-package com.lev2.dao.implementations;
+package com.lev2.repo.implementations;
 
-import com.lev2.dao.base.JPQLRepoImpl;
-import com.lev2.dao.repositories.LoanRepo;
+import com.lev2.repo.base.JPQLRepoImpl;
+import com.lev2.repo.repositories.LoanRepo;
 import com.lev2.entity.Book;
 import com.lev2.entity.Loan;
 import com.lev2.entity.Member;
 import com.lev2.entity.dto.LoanDto;
 import jakarta.persistence.EntityManager;
 import org.springframework.stereotype.Repository;
+
+import java.time.LocalDate;
+import java.util.List;
 
 
 @Repository
@@ -51,5 +54,19 @@ public class LoanRepoImpl extends JPQLRepoImpl<Integer , Loan, LoanDto> implemen
         if(item.id() != null)
             loan.setId(item.id());
         return loan;
+    }
+
+
+    public List<Loan> findOverdueLoans(){
+        String jpql = """
+                SELECT l
+                FROM Loan l
+                WHERE l.dueDate < :today
+                AND l.returnDate IS NULL
+                """;
+
+        return entityManager.createQuery(jpql , Loan.class)
+                .setParameter("today" , LocalDate.now())
+                .getResultList();
     }
 }

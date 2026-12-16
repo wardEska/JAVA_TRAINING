@@ -8,7 +8,7 @@ import com.lev2.entity.dto.base.BaseEntityDto;
 import java.util.List;
 import java.util.Map;
 
-public interface BaseService<K,T extends BaseEntity<K>, DTO extends BaseEntityDto> {
+public interface BaseService<K , DTO extends BaseEntityDto<K>> {
     DTO insert(DTO item);
     void update(DTO item) throws NotFoundException;
     void partialUpdate(K id , DTO item) throws NotFoundException;

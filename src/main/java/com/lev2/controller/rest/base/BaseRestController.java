@@ -10,48 +10,58 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
 
-public class BaseRestController<K , T extends BaseEntity<K> , DTO extends BaseEntityDto>  {
-    protected final BaseService<K,T,DTO> service;
+public class BaseRestController<
+        K ,
+        DTO extends BaseEntityDto<K>,
+        S extends BaseService<K,DTO>>  {
+    protected final S service;
+    private final ExecutorService virtualThreadExecutor;
+    public BaseRestController(S service, ExecutorService executorService) {
 
-    public BaseRestController(BaseService<K,T,DTO> service) {
         this.service = service;
+        this.virtualThreadExecutor = executorService;
     }
     @GetMapping("all")
     public CompletableFuture<ApiResponse<List<DTO>>>  getAll(){
-        return ApiResponse.successFuture(this.service.findAll()) ;
+        return CompletableFuture.supplyAsync(()-> ApiResponse.success(this.service.findAll()) , virtualThreadExecutor);
     }
     @GetMapping("")
     public CompletableFuture<ApiResponse<PagedResult<DTO>>> get(@RequestParam Map<String , Object> params){
 
-        return ApiResponse.successFuture(this.service.search(params));
+        return CompletableFuture.supplyAsync(()-> ApiResponse.success(this.service.search(params)) , virtualThreadExecutor);
+
     }
     @GetMapping("{id}")
     public CompletableFuture<ApiResponse<DTO>> get(@PathVariable K id){
-        return ApiResponse.successFuture(this.service.getById(id));
+        return CompletableFuture.supplyAsync(()-> ApiResponse.success(this.service.getById(id)) , virtualThreadExecutor);
     }
 
     @PostMapping("")
     public CompletableFuture<ApiResponse<DTO>> post(@RequestBody DTO item){
-        return ApiResponse.createdFuture("Created Successfully" ,this.service.insert(item) );
+        return CompletableFuture.supplyAsync(()->
+                        ApiResponse.created("Created Successfully",this.service.insert(item))
+                        , virtualThreadExecutor);
+
     }
 
     @PutMapping("")
-    public CompletableFuture put(@RequestBody DTO item){
-        return CompletableFuture.runAsync(()->this.service.update(item))
-                .thenApply(res ->ApiResponse.success("Updated Successfully"));
+    public CompletableFuture<ApiResponse<Void>> put(@RequestBody DTO item){
+        return CompletableFuture.runAsync(()->this.service.update(item) , virtualThreadExecutor)
+                .thenApplyAsync(res-> ApiResponse.success("Updated Successfully"));
 
     }
 
     @PatchMapping("{id}")
-    public CompletableFuture patch(@PathVariable K id ,  @RequestBody DTO item){
-        return CompletableFuture.runAsync(()->this.service.partialUpdate(id,item))
-                .thenApply(res ->ApiResponse.success("Updated Successfully"));
+    public CompletableFuture<ApiResponse<Void>> patch(@PathVariable K id ,  @RequestBody DTO item){
+        return CompletableFuture.runAsync(()->this.service.partialUpdate(id,item) , virtualThreadExecutor)
+                .thenApplyAsync(res-> ApiResponse.success("Updated Successfully"));
     }
 
 
     @DeleteMapping("{id}")
-    public CompletableFuture delete(@PathVariable K id){
+    public CompletableFuture<ApiResponse<Void>> delete(@PathVariable K id){
         return CompletableFuture.runAsync(()->this.service.delete(id))
                 .thenApply(res ->ApiResponse.noContent());
 

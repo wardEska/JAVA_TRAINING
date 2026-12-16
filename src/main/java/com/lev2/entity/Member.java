@@ -6,10 +6,14 @@ import com.lev2.helper.table.names.TableNames;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 @Entity
 @Table(name = TableNames.member)
-public class Member extends IdentityBaseEntity implements BaseEntityDto {
+public class Member extends IdentityBaseEntity {
     @Column(name = "name")
     private String name;
     @Column(name = "email")
@@ -17,27 +21,13 @@ public class Member extends IdentityBaseEntity implements BaseEntityDto {
     @Column(name = "phone_number")
     private String phoneNumber;
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
+    public Member(Integer id, String name, String email, String phoneNumber) {
+        super(id);
         this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
+
+    public Member(){}
+
 }

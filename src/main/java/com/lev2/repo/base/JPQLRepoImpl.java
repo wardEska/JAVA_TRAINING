@@ -1,4 +1,4 @@
-package com.lev2.dao.base;
+package com.lev2.repo.base;
 
 import com.lev2.common.dto.PagedResult;
 import com.lev2.common.exception.InvalidOperationException;
@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public abstract class JPQLRepoImpl<K , T extends BaseEntity<K>, DTO extends  BaseEntityDto> implements BaseRepo<K,T, DTO> {
+public abstract class JPQLRepoImpl<K , T extends BaseEntity<K>, DTO extends  BaseEntityDto<K>> implements BaseRepo<K, DTO> {
 
     protected String aliasName;
 
@@ -103,7 +103,7 @@ public abstract class JPQLRepoImpl<K , T extends BaseEntity<K>, DTO extends  Bas
                 return;
             }
             var value = ReflectionBuilder.getPropertyValue(property , item);
-            if(value != null && value.toString().isEmpty()){
+            if(value != null && !value.toString().isEmpty()){
                 if(parameters.isEmpty()){
                     queryBuilder.append(" Set ");
                 }else{

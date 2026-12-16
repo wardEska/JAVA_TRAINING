@@ -1,16 +1,14 @@
-package com.lev2.dao.base;
+package com.lev2.repo.base;
 
 import com.lev2.common.dto.PagedResult;
 import com.lev2.common.exception.InvalidOperationException;
-import com.lev2.entity.base.BaseEntity;
 import com.lev2.common.exception.NotFoundException;
 import com.lev2.entity.dto.base.BaseEntityDto;
-import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Map;
 
-public interface BaseRepo<K, T extends BaseEntity<K>, DTO extends BaseEntityDto>  {
+public interface BaseRepo<K, DTO extends BaseEntityDto<K>>  {
     DTO insert(DTO dto) throws InvalidOperationException;
     void update(DTO dto) throws NotFoundException;
     void partialUpdate(K id , DTO dto) throws NotFoundException;

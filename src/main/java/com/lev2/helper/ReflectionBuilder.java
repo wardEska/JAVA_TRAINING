@@ -3,6 +3,7 @@ package com.lev2.helper;
 import com.lev2.common.exception.NotFoundException;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Id;
+import lombok.extern.slf4j.Slf4j;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
+@Slf4j
 public class ReflectionBuilder {
     public static<T> List<String> getAllPropertyNames(Class<T> entityClass) {
         return getAllProperties(entityClass).stream().map(x->x.getName()).toList();
@@ -30,7 +32,7 @@ public class ReflectionBuilder {
             field.setAccessible(true);
             return field.get(item);
         }catch (IllegalAccessException ex){
-            System.out.println(ex.getMessage());
+            log.error(ex.getMessage());
             return null;
         }
     }
@@ -39,7 +41,7 @@ public class ReflectionBuilder {
             field.setAccessible(true);
             field.set(item , value);
         }catch (IllegalAccessException ex){
-            System.out.println(ex.getMessage());
+            log.error(ex.getMessage());
         }
     }
 

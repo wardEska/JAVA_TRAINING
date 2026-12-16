@@ -1,4 +1,4 @@
-package com.lev2.security;
+package com.lev2.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -59,17 +59,30 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
         http.authorizeHttpRequests(configuer ->
                 configuer
-                        .requestMatchers(HttpMethod.GET , "/api/members").hasRole("EMPLOYEE")
-                        .requestMatchers(HttpMethod.GET , "/api/members/**").hasRole("EMPLOYEE")
-                        .requestMatchers(HttpMethod.POST , "/api/members").hasRole("MANAGER")
-                        .requestMatchers(HttpMethod.PUT , "/api/members").hasRole("MANAGER")
-                        .requestMatchers(HttpMethod.PATCH , "/api/members").hasRole("MANAGER")
-                        .requestMatchers(HttpMethod.DELETE , "/api/members/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET , "/api/v1/members").hasRole("EMPLOYEE")
+                        .requestMatchers(HttpMethod.GET , "/api/v1/members/**").hasRole("EMPLOYEE")
+                        .requestMatchers(HttpMethod.POST , "/api/v1/members").hasRole("MANAGER")
+                        .requestMatchers(HttpMethod.PUT , "/api/v1/members").hasRole("MANAGER")
+                        .requestMatchers(HttpMethod.PATCH , "/api/v1/members").hasRole("MANAGER")
+                        .requestMatchers(HttpMethod.DELETE , "/api/v1/members/**").hasRole("ADMIN")
                         .requestMatchers("/book/**").permitAll()
+                        .requestMatchers("/member/**").permitAll()
+                        .requestMatchers("/loan/**").permitAll()
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers("/access-denied").permitAll()
+                        // Nothing is open or closed by omission: any path without a rule
+                        // above requires authentication, instead of silently 401-ing
+                        // because no matcher happened to match it.
+                        .anyRequest().authenticated()
 
 
         );
+
+        // 403 (authenticated, but missing the required role) renders a styled page
+        // instead of Tomcat's default error body. A 401 (not authenticated yet)
+        // still gets the normal httpBasic challenge.
+        http.exceptionHandling(exceptions ->
+                exceptions.accessDeniedPage("/access-denied"));
 
         http.httpBasic(Customizer.withDefaults());
 

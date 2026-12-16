@@ -7,10 +7,12 @@ import com.lev2.service.services.LoanService;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.concurrent.ExecutorService;
+
 @RestController
 @RequestMapping("api/v1/loans")
-public class LoanRestController extends BaseRestController<Integer , Loan, LoanDto> {
-    public LoanRestController(LoanService service) {
-        super(service);
+public class LoanRestController extends BaseRestController<Integer , LoanDto, LoanService> {
+    public LoanRestController(LoanService service, ExecutorService executorService) {
+        super(service, executorService);
     }
 }

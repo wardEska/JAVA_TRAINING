@@ -1,37 +1,16 @@
 package com.lev2.helper;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.math.BigDecimal;
 import java.util.*;
 
 
+@Slf4j
 public class QueryBuilder {
     protected static final int DEFAULT_PAGE_SIZE = 10;
     protected static final int DEFAULT_PAGE = 1;
 
-
-
-
-    public static<T> void addToFilter(Class<T> entityClass,Map<String,Object> filters , String key, String value){
-        if(!ReflectionBuilder.hasProperty(entityClass,key) && !isPermittedKey(key)){
-            System.out.println("The key : "+ key + " is not found in student");
-            return;
-        }
-        if(key.equalsIgnoreCase(QueryKeyWords.ORDER_DIR) && !isPermittedOrderDir(value)){
-            System.out.println("Not Permitted Order Directions");
-            return;
-        }
-        if(key.equalsIgnoreCase(QueryKeyWords.ORDER_BY) && !ReflectionBuilder.hasProperty(entityClass,value)){
-            System.out.println("Invalid property");
-            return;
-        }
-
-        if((key.equalsIgnoreCase(QueryKeyWords.PAGE) || key.equalsIgnoreCase(QueryKeyWords.PAGE_SIZE)) && !isNumber(value)){
-            System.out.println(key + " should be a number");
-            return;
-        }
-
-        filters.put(key,value);
-    }
 
     public static String getOrderBy(Map<String,Object> filters){
         var orderBy = getValue(filters,QueryKeyWords.ORDER_BY);
@@ -68,15 +47,6 @@ public class QueryBuilder {
         if(foundKey == null)
             return null;
         return filters.get(foundKey);
-    }
-
-
-
-
-    private static boolean isPermittedKey(String key) {
-        return key != null && QueryKeyWords.PERMITTED_KEYS
-                .stream()
-                .anyMatch(x -> x.equalsIgnoreCase(key));
     }
 
     private static boolean isPermittedOrderDir(String value) {

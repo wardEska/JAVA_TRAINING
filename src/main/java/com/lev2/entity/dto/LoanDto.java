@@ -11,6 +11,16 @@ public record LoanDto(Integer id,
                       String memberName,
                       LocalDate loanDate,
                       LocalDate dueDate,
-                      LocalDate returnDate) implements BaseEntityDto
+                      LocalDate returnDate) implements BaseEntityDto<Integer>
 {
+    @Override
+    public boolean isIdHasValue(){
+        return id == null || id <= 0;
+    }
+
+    @Override
+    public Integer getId(){
+        return this.id();
+    }
+
 }

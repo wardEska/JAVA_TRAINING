@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @MappedSuperclass
-public class IdentityBaseEntity extends BaseEntity<Integer> {
+public class IdentityBaseEntity extends BaseEntity<Integer>  {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
@@ -23,8 +23,14 @@ public class IdentityBaseEntity extends BaseEntity<Integer> {
     @Override
     @JsonIgnore
     public boolean isIdHasValue() {
-        return !(this.getId() == null || this.getId() == 0);
+        return this.getId() == null || this.getId() == 0;
     }
 
 
+    public IdentityBaseEntity(Integer id) {
+        this.setId(id);;
+    }
+
+    public IdentityBaseEntity() {
+    }
 }

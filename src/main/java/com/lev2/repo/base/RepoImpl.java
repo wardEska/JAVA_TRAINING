@@ -1,4 +1,4 @@
-package com.lev2.dao.base;
+package com.lev2.repo.base;
 
 import com.lev2.common.dto.PagedResult;
 import com.lev2.entity.base.BaseEntity;

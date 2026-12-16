@@ -8,12 +8,13 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 // Scoped to our own controllers only: Spring Data REST and Actuator endpoints live in
 // other packages and pick message converters bound to their own types (HAL /
 // RepresentationModel), so wrapping their bodies in ApiResponse blows up at write time.
-@ControllerAdvice(basePackages = "com.lev2.rest")
+@RestControllerAdvice(basePackages = "com.lev2.rest")
 public class ResponseAdvice implements ResponseBodyAdvice<Object> {
     @Override
     public boolean supports(MethodParameter returnType, Class converterType) {

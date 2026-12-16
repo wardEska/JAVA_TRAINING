@@ -1,9 +1,10 @@
 package com.lev2.rest.base;
 
+import com.lev2.common.dto.ApiResponse;
 import com.lev2.common.dto.PagedResult;
 import com.lev2.controller.rest.base.BaseRestController;
-import com.lev2.entity.Book;
-import com.lev2.service.base.BaseService;
+import com.lev2.entity.dto.BookDto;
+import com.lev2.service.services.BookService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,36 +14,44 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(MockitoExtension.class)
 class BaseControllerTest {
     @Mock
-    BaseService<Integer , Book , Book> service;
-    @Mock Book book;
-    @Mock Book dto;
+    BookService service;
+    private ExecutorService executorService;
+    @Mock BookDto dto;
     @Mock
-    private PagedResult<Book> pagedResult;
+    private PagedResult<BookDto> pagedResult;
 
-    private BaseRestController<Integer, Book, Book> controller;
+    private BaseRestController<Integer, BookDto, BookService> controller;
 
 
     @BeforeEach
     void setup(){
-        controller = new BaseRestController<>(service);
+        executorService = Executors.newVirtualThreadPerTaskExecutor();
+        controller = new BaseRestController<>(service, executorService);
     }
 
     @Test
     void getAll_shouldReturnAllItems(){
-        var expected = List.of(dto);
+        List<BookDto> expected = List.of(dto);
         when(service.findAll()).thenReturn(expected);
 
-        var result = controller.getAll();
+        CompletableFuture<ApiResponse<List<BookDto>>> result = controller.getAll();
 
         assertNotNull(result);
 
-        assertEquals(expected , result);
+        ApiResponse<List<BookDto>> response = result.join();
+        List<BookDto> data = response.data();
+
+
+        assertEquals(expected , data);
 
         verify(service, times(1)).findAll();
 
@@ -63,7 +72,10 @@ class BaseControllerTest {
 
         assertNotNull(result);
 
-        assertEquals(pagedResult , result);
+        var response = result.join();
+        var data = response.data();
+
+        assertEquals(data , pagedResult);
 
         verify(service, times(1)).search(params);
 
